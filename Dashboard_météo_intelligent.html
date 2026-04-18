@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard météo intelligent</title>
+    <script>
+
+        /*Demander à l'utilisateur */
+        const ville = prompt("Entrez le nom de la ville dont vous souhaiter connaître la météo");
+
+        /*Clé de mon API*/
+        const apiKey = "9bf6d93deac5af58f968dbe9e7a13b1c";
+
+        /*Création de l'URL*/
+        const Proto_URL = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(ville)}&appid=${apiKey}&units=metric`;
+
+
+        /*Fonction pour générer le tableau*/
+        async function Table_weather() {
+           try {
+            const reponse = await fetch(Proto_URL, {
+                method : "GET"});
+            
+                /*Vérification de l'existance de l'URL*/
+            if (!reponse.ok) {
+                throw new Error("L'URL n'est pas valide")
+            } else {
+            /*Recupérer les données*/
+            const data = await reponse.json();
+
+            console.log(
+                "ville : ", data.name,
+                "température : ", data.main.temp,
+                "temps : ", data.weather[0].description,
+
+            )};
+
+           } catch(erreur) {
+                console.log("Y'a eu un soucis lors du chargement")
+           }}
+
+        Table_weather()
+
+        
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
